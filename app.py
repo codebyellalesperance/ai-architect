@@ -87,7 +87,10 @@ def progress_stream(session_id):
         if elapsed_time >= max_timeout:
             yield f"data: {json.dumps({'stage': 'timeout', 'message': 'Connection timeout', 'percent': 0})}\n\n"
 
-    return Response(generate(), mimetype='text/event-stream')
+    response = Response(generate(), mimetype='text/event-stream')
+    response.headers['Cache-Control'] = 'no-cache'
+    response.headers['X-Accel-Buffering'] = 'no'
+    return response
 
 @app.route('/generate', methods=['POST'])
 def generate():
