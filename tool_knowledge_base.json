@@ -1,0 +1,1063 @@
+{
+  "tools": {
+    "midjourney": {
+      "name": "Midjourney v6",
+      "category": "Visual Identity",
+      "best_for": [
+        "Logos",
+        "Packaging",
+        "Brand Moodboards",
+        "Photorealistic Assets"
+      ],
+      "prompt_template": "/imagine prompt: {{concept}}, {{style}}, {{lighting}} --ar {{aspect_ratio}} --v 6.0",
+      "pitfalls": [
+        "Struggles with specific text rendering (use it for background/icon, add text in Canva/Figma).",
+        "Default aspect ratio is square; specify --ar 16:9 for web or 9:16 for social.",
+        "Can be too 'artistic' for clean vector logos; add 'flat vector, minimal, white background' to prompt."
+      ]
+    },
+    "windsurf": {
+      "name": "Windsurf (by Codeium)",
+      "category": "Web Development",
+      "best_for": [
+        "Full-stack Web Apps",
+        "React/Next.js",
+        "Refactoring Legacy Code"
+      ],
+      "prompt_template": "Create a {{framework}} application. Use {{css_library}} for styling. The main feature is {{core_feature}}. Ensure you check {{config_file}} for version compatibility before installing packages.",
+      "pitfalls": [
+        "Often hallucinates imports for libraries that aren't installed. Explicitly ask it to 'check package.json' first.",
+        "Can get stuck in loops if you ask for too many file changes at once. Break requests into single components.",
+        "Make sure to specify 'Use the current directory' so it doesn't create nested project folders."
+      ]
+    },
+    "claude_sonnet": {
+      "name": "Claude 3.5 Sonnet",
+      "category": "Copywriting & Strategy",
+      "best_for": [
+        "Brand Voice",
+        "Nuanced Marketing Copy",
+        "Complex Reasoning"
+      ],
+      "prompt_template": "Act as a {{role}}. Write {{content_type}} for a brand described as: {{brand_description}}. Tone: {{tone}}. Avoid these clichés: {{avoid_list}}.",
+      "pitfalls": [
+        "Can be too verbose. Explicitly set word count limits (e.g., 'under 50 words').",
+        "Refuses to generate content if it misinterprets safety guidelines (e.g., for 'aggressive' marketing). Clarify context is fictional/business."
+      ]
+    },
+    "cursor": {
+      "name": "Cursor",
+      "category": "Code Editing",
+      "best_for": [
+        "Debugging",
+        "Navigating Large Codebases",
+        "Quick Fixes"
+      ],
+      "prompt_template": "Scan @{{filename}} and fix the bug related to {{bug_description}}. Explain the fix before applying.",
+      "pitfalls": [
+        "Sometimes deletes code comments or documentation if not told to preserve them.",
+        "Relies heavily on context; if you don't @mention the right files, it will guess (poorly)."
+      ]
+    },
+    "recraft": {
+      "name": "Recraft.ai",
+      "category": "Vector Art & Icons",
+      "best_for": [
+        "Editable Vector Graphics",
+        "Icon Sets",
+        "Clean Illustrations"
+      ],
+      "prompt_template": "Generate a vector icon of {{object}} in {{style}} style. Primary color: {{color_hex}}.",
+      "pitfalls": [
+        "Not good for photorealism.",
+        "Export as SVG for web use, but check for complex paths that might bloat file size."
+      ]
+    },
+    "perplexity": {
+      "name": "Perplexity Pro",
+      "category": "Market Research",
+      "best_for": [
+        "Competitor Analysis",
+        "Fact-Checking",
+        "Finding Sources"
+      ],
+      "prompt_template": "Research the target audience for {{concept}}. List 5 main competitors and their pricing. Find 3 recent trends in this industry with citations.",
+      "pitfalls": [
+        "Can sometimes cite outdated sources if not forced to search 'recent' data.",
+        "Don't use it for creative writing; it's too dry. Use it to get the *facts* for Claude."
+      ]
+    },
+    "runway": {
+      "name": "Runway Gen-2",
+      "category": "Video Generation",
+      "best_for": [
+        "Cinematic B-Roll",
+        "Social Media Backgrounds",
+        "Text-to-Video"
+      ],
+      "prompt_template": "Cinematic shot of {{concept}}, {{style}}, slow motion camera pan. High resolution, photorealistic.",
+      "pitfalls": [
+        "Morphing issues: Objects often change shape over time. Keep clips short (4s).",
+        "Text in video is impossible. Do not ask for signs or labels."
+      ]
+    },
+    "suno": {
+      "name": "Suno v3",
+      "category": "Music Generation",
+      "best_for": [
+        "Brand Jingles",
+        "Background Tracks",
+        "Full Songs"
+      ],
+      "prompt_template": "A {{style}} song about {{concept}}. Mood: {{tone}}. Instruments: {{instruments}}.",
+      "pitfalls": [
+        "Vocals can sound slightly robotic in high registers.",
+        "Hard to get exact timing for video sync. Generate the music first, then cut video to match."
+      ]
+    },
+    "chatgpt": {
+      "name": "ChatGPT (GPT-4o)",
+      "category": "Conversational AI & Text Generation",
+      "best_for": [
+        "Code Generation",
+        "Research & Analysis",
+        "Multimodal Tasks (text, images, audio)",
+        "Brainstorming"
+      ],
+      "prompt_template": "You are an expert {{role}}. {{task_description}}. Provide {{output_format}}.",
+      "pitfalls": [
+        "Can be verbose. Add 'Be concise' or specify word limits.",
+        "Knowledge cutoff means it may not know latest trends - verify recent info.",
+        "For creative tasks, Claude Sonnet often produces more nuanced outputs."
+      ]
+    },
+    "dalle3": {
+      "name": "DALL-E 3",
+      "category": "Image Generation",
+      "best_for": [
+        "Highly Detailed Images",
+        "Text-in-Image Rendering",
+        "Photorealistic Scenes"
+      ],
+      "prompt_template": "Create a {{style}} image of {{concept}}. Include text that says '{{text_content}}'. {{additional_details}}.",
+      "pitfalls": [
+        "Available only through ChatGPT Plus ($20/month) or API.",
+        "Less control over composition compared to Midjourney.",
+        "Can struggle with very complex multi-object scenes."
+      ]
+    },
+    "stable_diffusion": {
+      "name": "Stable Diffusion",
+      "category": "Image Generation",
+      "best_for": [
+        "Open-Source Customization",
+        "Local Hosting",
+        "Fine-tuned Models"
+      ],
+      "prompt_template": "{{concept}}, {{style}}, {{quality_tags}}, negative prompt: {{avoid_elements}}",
+      "pitfalls": [
+        "Requires technical setup for local installation.",
+        "Quality depends heavily on the model checkpoint and LoRAs used.",
+        "Prompt engineering is more complex than Midjourney/DALL-E."
+      ]
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs",
+      "category": "Voice & Audio",
+      "best_for": [
+        "Voiceovers",
+        "Podcasts",
+        "Audiobooks",
+        "Voice Cloning"
+      ],
+      "prompt_template": "Generate a {{voice_type}} voice reading this script: {{script}}. Tone: {{tone}}. Speed: {{speed}}.",
+      "pitfalls": [
+        "Voice cloning requires ethical consent from the voice owner.",
+        "Free tier has limited characters per month.",
+        "Pronunciation of uncommon words may need phonetic spelling."
+      ]
+    },
+    "jasper": {
+      "name": "Jasper AI",
+      "category": "Marketing Copywriting",
+      "best_for": [
+        "Blog Posts",
+        "Ad Copy",
+        "Email Campaigns",
+        "Brand Voice Consistency"
+      ],
+      "prompt_template": "Write {{content_type}} for {{brand_description}}. Target audience: {{audience}}. Tone: {{tone}}. Key points: {{key_points}}.",
+      "pitfalls": [
+        "Expensive compared to ChatGPT/Claude ($49+/month).",
+        "Can produce generic marketing jargon without specific brand voice training.",
+        "Best results require detailed brand voice profiles."
+      ]
+    },
+    "copyai": {
+      "name": "Copy.ai",
+      "category": "Marketing Copywriting",
+      "best_for": [
+        "Product Descriptions",
+        "Social Media Posts",
+        "Landing Pages",
+        "Quick Marketing Copy"
+      ],
+      "prompt_template": "Create {{content_type}} for {{product_name}}. Benefits: {{benefits}}. Target: {{audience}}. Style: {{style}}.",
+      "pitfalls": [
+        "Output can be formulaic without customization.",
+        "Limited long-form content capabilities.",
+        "May need heavy editing for brand-specific voice."
+      ]
+    },
+    "grammarly": {
+      "name": "Grammarly",
+      "category": "Writing Assistant",
+      "best_for": [
+        "Grammar & Spelling",
+        "Tone Detection",
+        "Clarity Improvement",
+        "Plagiarism Detection"
+      ],
+      "prompt_template": "N/A - Real-time editing tool",
+      "pitfalls": [
+        "Premium features ($12/month) needed for advanced suggestions.",
+        "Can be overly prescriptive - not all suggestions improve creative writing.",
+        "Works best for formal/business writing, less helpful for casual/creative content."
+      ]
+    },
+    "notion_ai": {
+      "name": "Notion AI",
+      "category": "Productivity & Knowledge Management",
+      "best_for": [
+        "Note Summarization",
+        "Meeting Notes",
+        "Project Planning",
+        "Writing inside Workspace"
+      ],
+      "prompt_template": "Summarize {{content}}. Extract action items. Organize into {{format}}.",
+      "pitfalls": [
+        "Requires Notion workspace ($10/user/month add-on).",
+        "Limited compared to standalone AI writing tools.",
+        "Context limited to current page/database."
+      ]
+    },
+    "canva": {
+      "name": "Canva AI (Magic Design)",
+      "category": "Graphic Design",
+      "best_for": [
+        "Social Media Graphics",
+        "Presentations",
+        "Marketing Materials",
+        "Brand Kits"
+      ],
+      "prompt_template": "Create a {{design_type}} for {{purpose}}. Style: {{style}}. Colors: {{color_palette}}. Include: {{elements}}.",
+      "pitfalls": [
+        "Text-to-Image quality lower than dedicated tools like Midjourney.",
+        "Templates can look generic if not customized.",
+        "Magic Design limited to Canva Pro ($15/month)."
+      ]
+    },
+    "descript": {
+      "name": "Descript",
+      "category": "Video & Audio Editing",
+      "best_for": [
+        "Podcast Editing",
+        "Video Transcription",
+        "Filler Word Removal",
+        "Text-based Editing"
+      ],
+      "prompt_template": "N/A - Upload media, edit transcript to edit audio/video",
+      "pitfalls": [
+        "Overdub (AI voice) requires voice training and sounds slightly synthetic.",
+        "Heavy files can slow down the editor.",
+        "Free plan limited to 1 hour of transcription per month."
+      ]
+    },
+    "gamma": {
+      "name": "Gamma",
+      "category": "Presentation Design",
+      "best_for": [
+        "AI-Generated Slides",
+        "Pitch Decks",
+        "Reports",
+        "Interactive Docs"
+      ],
+      "prompt_template": "Create a presentation about {{topic}}. Include: {{sections}}. Style: {{design_style}}.",
+      "pitfalls": [
+        "Design customization limited compared to Figma/Canva.",
+        "Free tier limits exports.",
+        "Generated content needs fact-checking and editing."
+      ]
+    },
+    "heygen": {
+      "name": "HeyGen",
+      "category": "AI Video Avatars",
+      "best_for": [
+        "Talking Head Videos",
+        "Training Videos",
+        "Multilingual Content",
+        "Avatar Presenters"
+      ],
+      "prompt_template": "Create a video with {{avatar_type}} avatar speaking: {{script}}. Language: {{language}}. Background: {{background}}.",
+      "pitfalls": [
+        "Uncanny valley effect - avatars don't always look fully natural.",
+        "Lip sync can be off with fast speech or uncommon words.",
+        "Custom avatars require high-quality footage and higher pricing tier."
+      ]
+    },
+    "synthesia": {
+      "name": "Synthesia",
+      "category": "AI Video Avatars",
+      "best_for": [
+        "Corporate Training",
+        "Product Demos",
+        "Multilingual Videos",
+        "Scalable Video Content"
+      ],
+      "prompt_template": "Generate a video with {{avatar}} presenting: {{script}}. Language: {{language}}. Template: {{template_style}}.",
+      "pitfalls": [
+        "Expensive (starts at $29/month for limited videos).",
+        "Avatars have limited gestures and expressions.",
+        "Not suitable for creative/emotional storytelling."
+      ]
+    },
+    "otter": {
+      "name": "Otter.ai",
+      "category": "Transcription & Meetings",
+      "best_for": [
+        "Meeting Transcription",
+        "Interview Recording",
+        "Searchable Notes",
+        "Live Captions"
+      ],
+      "prompt_template": "N/A - Real-time transcription during meetings",
+      "pitfalls": [
+        "Accuracy drops with heavy accents or poor audio quality.",
+        "Free tier limited to 300 minutes/month.",
+        "Speaker identification not perfect in group settings."
+      ]
+    },
+    "luma": {
+      "name": "Luma AI",
+      "category": "3D & Video Generation",
+      "best_for": [
+        "3D Scanning",
+        "Product Photography",
+        "Virtual Tours",
+        "Cinematic Video Clips"
+      ],
+      "prompt_template": "Generate a cinematic video of {{scene}}. Camera movement: {{movement}}. Style: {{style}}.",
+      "pitfalls": [
+        "Video generation still in development - quality varies.",
+        "3D scans require good lighting and multiple angles.",
+        "Export options limited on free tier."
+      ]
+    },
+    "kling": {
+      "name": "Kling AI",
+      "category": "Video Generation",
+      "best_for": [
+        "Text-to-Video",
+        "Cinematic Shots",
+        "Smooth Motion",
+        "High-Quality Video"
+      ],
+      "prompt_template": "Create a video: {{scene_description}}. Motion: {{motion_type}}. Duration: {{length}} seconds.",
+      "pitfalls": [
+        "Credits-based pricing can get expensive.",
+        "Queue times can be long during peak usage.",
+        "Complex prompts may not render as expected."
+      ]
+    },
+    "ideogram": {
+      "name": "Ideogram",
+      "category": "Image Generation",
+      "best_for": [
+        "Text Rendering in Images",
+        "Posters",
+        "Typography",
+        "Logos with Text"
+      ],
+      "prompt_template": "Create a {{style}} image with the text '{{text}}' prominently displayed. Theme: {{theme}}.",
+      "pitfalls": [
+        "Still occasionally misspells words in complex requests.",
+        "Less artistic than Midjourney for abstract concepts.",
+        "Free tier has limited daily generations."
+      ]
+    },
+    "leonardo": {
+      "name": "Leonardo.ai",
+      "category": "Image Generation",
+      "best_for": [
+        "Game Assets",
+        "Concept Art",
+        "Character Design",
+        "Fine-tuned Models"
+      ],
+      "prompt_template": "{{concept}}, {{art_style}}, {{quality_modifiers}}. Model: {{model_name}}.",
+      "pitfalls": [
+        "Overwhelming number of models and settings for beginners.",
+        "Daily token limits on free plan.",
+        "Prompting style differs between models."
+      ]
+    },
+    "firefly": {
+      "name": "Adobe Firefly",
+      "category": "Image Generation & Editing",
+      "best_for": [
+        "Commercial-Safe Images",
+        "Generative Fill",
+        "Text Effects",
+        "Adobe Integration"
+      ],
+      "prompt_template": "Generate {{concept}}, {{style}}, {{details}}. Content type: {{content_type}}.",
+      "pitfalls": [
+        "Image quality slightly behind Midjourney/DALL-E.",
+        "Best used within Adobe ecosystem (Photoshop, Illustrator).",
+        "Limited standalone functionality."
+      ]
+    },
+    "rytr": {
+      "name": "Rytr",
+      "category": "Writing Assistant",
+      "best_for": [
+        "Blog Posts",
+        "Social Media",
+        "Emails",
+        "Budget-Friendly Writing"
+      ],
+      "prompt_template": "Write {{content_type}} about {{topic}}. Tone: {{tone}}. Length: {{word_count}} words.",
+      "pitfalls": [
+        "Output quality lower than ChatGPT, Claude, or Jasper.",
+        "Repetitive phrasing in longer content.",
+        "Best for short-form content only."
+      ]
+    },
+    "framer": {
+      "name": "Framer AI",
+      "category": "Web Design",
+      "best_for": [
+        "Landing Pages",
+        "No-Code Websites",
+        "Interactive Prototypes",
+        "Responsive Design"
+      ],
+      "prompt_template": "Create a website for {{business_type}}. Sections: {{sections}}. Style: {{design_style}}.",
+      "pitfalls": [
+        "AI-generated sites need significant customization.",
+        "Learning curve for advanced interactions.",
+        "Hosting requires paid Framer plan ($5+/month per site)."
+      ]
+    },
+    "capcut": {
+      "name": "CapCut AI",
+      "category": "Video Editing",
+      "best_for": [
+        "TikTok/Short-Form Video",
+        "Auto Captions",
+        "Transitions",
+        "Background Removal"
+      ],
+      "prompt_template": "N/A - Mobile/desktop video editor with AI features",
+      "pitfalls": [
+        "Auto-captions occasionally misfire with slang/accents.",
+        "Desktop version less intuitive than mobile.",
+        "Export watermark on free version (removed with Pro)."
+      ]
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "category": "Coding & Development",
+      "best_for": [
+        "Code Generation",
+        "Technical Documentation",
+        "Algorithm Design",
+        "Programming Help"
+      ],
+      "prompt_template": "Write {{programming_language}} code to {{task}}. Include error handling and comments.",
+      "pitfalls": [
+        "Less known than GitHub Copilot - smaller community.",
+        "May require more specific prompting for best results.",
+        "Documentation and tutorials still growing."
+      ]
+    },
+    "copilot": {
+      "name": "GitHub Copilot",
+      "category": "Coding Assistant",
+      "best_for": [
+        "Code Completion",
+        "Function Generation",
+        "Boilerplate Code",
+        "Multi-language Support"
+      ],
+      "prompt_template": "N/A - IDE integration with inline suggestions",
+      "pitfalls": [
+        "Requires subscription ($10/month or $100/year).",
+        "Can suggest outdated or insecure code patterns.",
+        "Over-reliance can hinder learning for beginners."
+      ]
+    },
+    "pictory": {
+      "name": "Pictory",
+      "category": "Video Generation",
+      "best_for": [
+        "Converting blog posts to videos",
+        "Creating short-form social media videos",
+        "Auto-generating captions and voiceovers",
+        "Repurposing long-form content"
+      ],
+      "prompt_template": "Create a {{video_length}} video from this {{content_type}} about {{topic}} with {{tone}} voiceover for {{platform}}",
+      "pitfalls": [
+        "Limited voice options compared to competitors.",
+        "Automatic scene selection may not match content intent.",
+        "Stock footage library can feel repetitive for frequent users."
+      ]
+    },
+    "fliki": {
+      "name": "Fliki",
+      "category": "Text-to-Video & Audio",
+      "best_for": [
+        "Creating videos in 80+ languages",
+        "Text-to-speech with 1300+ voices",
+        "Marketing videos",
+        "Multilingual content creation"
+      ],
+      "prompt_template": "Generate a {{video_duration}} video in {{language}} using {{voice_style}} voice about {{topic}} with {{visual_style}} visuals",
+      "pitfalls": [
+        "Free plan limited to 5 minutes of content.",
+        "Credit-based system can get expensive for high-volume users.",
+        "AI voice quality varies across different languages."
+      ]
+    },
+    "murf": {
+      "name": "Murf AI",
+      "category": "AI Voice Generation",
+      "best_for": [
+        "Professional voiceovers for videos",
+        "E-learning content narration",
+        "Presentation voiceovers",
+        "Podcast intro/outro creation"
+      ],
+      "prompt_template": "Create a {{voice_gender}} {{accent}} voiceover in {{language}} with {{emotion}} tone for {{content_type}} about {{subject}}",
+      "pitfalls": [
+        "Voice cloning feature only available on higher tiers.",
+        "Limited control over pronunciation of technical terms.",
+        "Transcription features require additional credits."
+      ]
+    },
+    "speechify": {
+      "name": "Speechify",
+      "category": "Text-to-Speech",
+      "best_for": [
+        "Converting PDFs to audio",
+        "Reading emails and web pages aloud",
+        "eBook narration",
+        "Accessibility for reading disabilities"
+      ],
+      "prompt_template": "Convert this {{document_type}} to audio using {{voice_name}} at {{speed}}x speed with {{language}} pronunciation",
+      "pitfalls": [
+        "Free version has limited voice options.",
+        "OCR accuracy can struggle with complex formatting.",
+        "Premium price point higher than competitors."
+      ]
+    },
+    "zapier": {
+      "name": "Zapier",
+      "category": "Workflow Automation",
+      "best_for": [
+        "Connecting 7000+ apps without coding",
+        "Automating repetitive workflows",
+        "Data sync between platforms",
+        "Marketing automation triggers"
+      ],
+      "prompt_template": "When {{trigger_event}} happens in {{app_1}}, automatically {{action}} in {{app_2}} and {{secondary_action}} in {{app_3}}",
+      "pitfalls": [
+        "Complex multi-step Zaps can get expensive quickly.",
+        "Learning curve for advanced logic and branching.",
+        "Some integrations have limited field mapping."
+      ]
+    },
+    "make": {
+      "name": "Make (formerly Integromat)",
+      "category": "Workflow Automation",
+      "best_for": [
+        "Complex multi-branch workflows",
+        "Visual workflow design",
+        "Data transformation and manipulation",
+        "API integration without coding"
+      ],
+      "prompt_template": "Build a workflow that monitors {{data_source}}, filters by {{criteria}}, transforms {{data_field}}, and sends to {{destination}} when {{condition}}",
+      "pitfalls": [
+        "Steeper learning curve than Zapier.",
+        "Requires understanding of data structures for advanced use.",
+        "Debugging complex scenarios can be time-consuming."
+      ]
+    },
+    "n8n": {
+      "name": "n8n",
+      "category": "Workflow Automation (Open Source)",
+      "best_for": [
+        "Self-hosted automation workflows",
+        "AI-native integrations with LangChain",
+        "Custom scripting and advanced logic",
+        "Privacy-conscious automation"
+      ],
+      "prompt_template": "Create a self-hosted workflow connecting {{service_1}} to {{service_2}} with custom {{programming_language}} logic for {{use_case}}",
+      "pitfalls": [
+        "Requires technical knowledge for self-hosting.",
+        "Less pre-built integrations than commercial alternatives.",
+        "Community support primarily, limited enterprise support."
+      ]
+    },
+    "intercom_fin": {
+      "name": "Intercom Fin",
+      "category": "AI Customer Service",
+      "best_for": [
+        "AI-powered customer support chatbots",
+        "Proactive customer messaging",
+        "Sales and support chat unification",
+        "Multi-channel customer conversations"
+      ],
+      "prompt_template": "Set up AI agent to answer {{query_type}} questions using {{knowledge_base}} in {{tone}} and escalate to human when {{condition}}",
+      "pitfalls": [
+        "Per-resolution pricing can be unpredictable.",
+        "50-resolution monthly minimum required.",
+        "Complex setup for advanced workflows."
+      ]
+    },
+    "zendesk_ai": {
+      "name": "Zendesk AI",
+      "category": "AI Customer Service",
+      "best_for": [
+        "Support ticket automation",
+        "Knowledge base integration",
+        "Answer Bot for self-service",
+        "Multi-channel customer support"
+      ],
+      "prompt_template": "Configure AI to resolve {{ticket_type}} tickets using {{knowledge_base_section}} and route to {{department}} when confidence < {{threshold}}%",
+      "pitfalls": [
+        "Higher price point than alternatives.",
+        "Per-agent pricing model can scale expensively.",
+        "AI training requires substantial historical ticket data."
+      ]
+    },
+    "hubspot_ai": {
+      "name": "HubSpot AI",
+      "category": "CRM & Marketing Automation",
+      "best_for": [
+        "Predictive lead scoring",
+        "AI-powered content recommendations",
+        "Marketing campaign automation",
+        "Sales pipeline management"
+      ],
+      "prompt_template": "Create automated campaign for {{lead_segment}} that triggers {{email_sequence}} when {{behavior}} and scores leads based on {{criteria}}",
+      "pitfalls": [
+        "Full feature set requires multiple hub subscriptions.",
+        "Steep learning curve for platform-wide setup.",
+        "AI features locked behind higher pricing tiers."
+      ]
+    },
+    "surfer_seo": {
+      "name": "Surfer SEO",
+      "category": "SEO Content Optimization",
+      "best_for": [
+        "On-page SEO optimization",
+        "Content scoring and recommendations",
+        "Keyword research and analysis",
+        "Real-time SERP analysis"
+      ],
+      "prompt_template": "Analyze {{target_keyword}} for {{location}} and optimize content for {{word_count}} words targeting position {{rank_goal}} with {{tone}} tone",
+      "pitfalls": [
+        "Monthly article limits on lower tiers.",
+        "AI-generated content requires human editing.",
+        "Keyword difficulty metrics can be inaccurate."
+      ]
+    },
+    "marketmuse": {
+      "name": "MarketMuse",
+      "category": "Content Strategy & SEO",
+      "best_for": [
+        "Content gap analysis",
+        "Topic modeling and research",
+        "Building topical authority",
+        "Personalized difficulty scoring"
+      ],
+      "prompt_template": "Research content strategy for {{topic_cluster}} identifying gaps compared to {{competitors}} for {{target_audience}}",
+      "pitfalls": [
+        "Higher price point than competitors.",
+        "Steep learning curve for full platform utilization.",
+        "Query limits on lower tiers can be restrictive."
+      ]
+    },
+    "bardeen": {
+      "name": "Bardeen AI",
+      "category": "Browser Automation & Web Scraping",
+      "best_for": [
+        "No-code web scraping",
+        "Automating browser-based tasks",
+        "Data extraction from websites",
+        "GTM team workflow automation"
+      ],
+      "prompt_template": "Scrape {{data_fields}} from {{website}} where {{filter_criteria}} and save to {{destination}} in {{format}} format",
+      "pitfalls": [
+        "Chrome extension only (no Firefox/Safari).",
+        "Credit system can be confusing for beginners.",
+        "Complex workflows require understanding of selectors."
+      ]
+    },
+    "meshy": {
+      "name": "Meshy AI",
+      "category": "3D Model Generation",
+      "best_for": [
+        "Text-to-3D model generation",
+        "Image-to-3D conversion",
+        "Game asset creation",
+        "AI texture editing"
+      ],
+      "prompt_template": "Generate a {{style}} 3D model of {{object}} with {{texture_type}} textures in {{file_format}} format optimized for {{use_case}}",
+      "pitfalls": [
+        "Quality inconsistent at ~$1 per generation.",
+        "AI hallucinations in complex models.",
+        "Export formats limited on free tier."
+      ]
+    },
+    "spline": {
+      "name": "Spline",
+      "category": "3D Design & Animation",
+      "best_for": [
+        "Interactive 3D web experiences",
+        "UI/UX 3D design",
+        "Real-time collaboration on 3D",
+        "No-code 3D animation"
+      ],
+      "prompt_template": "Design an interactive 3D {{object_type}} with {{animation_style}} animations for {{platform}} with {{interaction_triggers}}",
+      "pitfalls": [
+        "Performance can lag on complex scenes.",
+        "Not ideal for traditional 3D asset pipelines.",
+        "Limited export options for game engines."
+      ]
+    },
+    "rodin": {
+      "name": "Rodin (Hyper3D)",
+      "category": "3D Model Generation",
+      "best_for": [
+        "High-quality 3D model generation",
+        "Game-ready character creation",
+        "UV unwrapping and retopology",
+        "Professional 3D asset production"
+      ],
+      "prompt_template": "Generate game-ready 3D {{asset_type}} with {{polycount}} polygons, {{texture_resolution}} textures, optimized for {{platform}}",
+      "pitfalls": [
+        "Expensive at ~$0.75 per generation.",
+        "Limited free tier options.",
+        "Processing time varies significantly."
+      ]
+    },
+    "coderabbit": {
+      "name": "CodeRabbit",
+      "category": "AI Code Review",
+      "best_for": [
+        "Automated pull request reviews",
+        "Security vulnerability detection",
+        "Code quality analysis",
+        "Multi-language code analysis"
+      ],
+      "prompt_template": "Review PR #{{number}} in {{repository}} focusing on {{code_quality_aspects}} and security vulnerabilities in {{file_types}}",
+      "pitfalls": [
+        "Free tier limited to PR summarization only.",
+        "Requires Pro tier for comprehensive reviews.",
+        "Can produce false positives on edge cases."
+      ]
+    },
+    "qodo": {
+      "name": "Qodo (formerly Codium)",
+      "category": "AI Code Review & Testing",
+      "best_for": [
+        "Deep codebase context analysis",
+        "15+ agentic workflows for code review",
+        "Pull request automation",
+        "IDE integration for code quality"
+      ],
+      "prompt_template": "Analyze {{repository}} for {{issue_types}} and generate tests for {{module}} covering {{test_scenarios}}",
+      "pitfalls": [
+        "Learning curve for all 15 agentic workflows.",
+        "Requires proper codebase indexing for best results.",
+        "Enterprise features needed for team collaboration."
+      ]
+    },
+    "tabnine": {
+      "name": "Tabnine",
+      "category": "AI Coding Assistant",
+      "best_for": [
+        "Code completion in IDE",
+        "Supporting entire SDLC",
+        "Privacy-focused code suggestions",
+        "Multi-language code generation"
+      ],
+      "prompt_template": "Generate {{function_name}} in {{programming_language}} that {{functionality}} following {{code_style}} conventions",
+      "pitfalls": [
+        "Suggestions quality varies by language.",
+        "Enterprise pricing can be expensive.",
+        "Requires training period to adapt to codebase."
+      ]
+    },
+    "codeium": {
+      "name": "Codeium",
+      "category": "AI Coding Assistant",
+      "best_for": [
+        "Free unlimited code autocomplete",
+        "AI chat for code explanations",
+        "Multi-IDE support",
+        "Cost-effective Copilot alternative"
+      ],
+      "prompt_template": "Explain {{code_snippet}} and suggest optimizations for {{performance_metric}} in {{language}}",
+      "pitfalls": [
+        "Less mature than GitHub Copilot.",
+        "GPT-4 access only on Teams tier.",
+        "Some advanced features require enterprise plan."
+      ]
+    },
+    "replit_ghostwriter": {
+      "name": "Replit Ghostwriter",
+      "category": "AI Coding Assistant",
+      "best_for": [
+        "In-browser coding with AI assistance",
+        "Rapid prototyping and deployment",
+        "Collaborative coding projects",
+        "Learning to code with AI help"
+      ],
+      "prompt_template": "Create a {{project_type}} in {{language}} that {{functionality}} and deploy to {{environment}}",
+      "pitfalls": [
+        "Limited to Replit environment.",
+        "AI responses require Core subscription.",
+        "Not ideal for large enterprise codebases."
+      ]
+    },
+    "writesonic": {
+      "name": "Writesonic",
+      "category": "AI Copywriting",
+      "best_for": [
+        "SEO-optimized blog content",
+        "Ad copy and social media posts",
+        "Product descriptions",
+        "Automated keyword research"
+      ],
+      "prompt_template": "Write a {{content_type}} about {{topic}} in {{tone}} targeting {{keyword}} for {{audience}} with {{word_count}} words",
+      "pitfalls": [
+        "Word count limits on lower tiers.",
+        "Requires fact-checking and editing.",
+        "SEO recommendations can be generic."
+      ]
+    },
+    "quillbot": {
+      "name": "QuillBot",
+      "category": "AI Paraphrasing & Writing",
+      "best_for": [
+        "Paraphrasing and rewriting text",
+        "Grammar checking",
+        "Plagiarism detection",
+        "Academic writing enhancement"
+      ],
+      "prompt_template": "Paraphrase this {{text_type}} in {{style}} mode maintaining {{tone}} for {{purpose}}",
+      "pitfalls": [
+        "Free version limits paraphrasing attempts.",
+        "May alter original meaning if not reviewed.",
+        "Plagiarism checker separate from main features."
+      ]
+    },
+    "wordtune": {
+      "name": "Wordtune",
+      "category": "AI Writing Assistant",
+      "best_for": [
+        "Sentence rewriting and improvement",
+        "Tone adjustment",
+        "Real-time writing suggestions",
+        "Expanding or shortening text"
+      ],
+      "prompt_template": "Rewrite this sentence: '{{text}}' to sound more {{tone_adjective}} and {{length_preference}}",
+      "pitfalls": [
+        "Limited free rewrites (10/day).",
+        "Works best with English text only.",
+        "Can sometimes oversimplify complex ideas."
+      ]
+    },
+    "fireflies": {
+      "name": "Fireflies.ai",
+      "category": "AI Meeting Assistant",
+      "best_for": [
+        "Automatic meeting transcription",
+        "AI-generated meeting notes",
+        "Searchable meeting library",
+        "CRM integration for sales calls"
+      ],
+      "prompt_template": "Transcribe {{meeting_type}} and summarize {{key_points}} with action items for {{attendees}} in {{language}}",
+      "pitfalls": [
+        "Free plan limited to 800 minutes storage.",
+        "Bot joins meetings (can be distracting).",
+        "Accuracy varies with audio quality and accents."
+      ]
+    },
+    "did": {
+      "name": "D-ID",
+      "category": "AI Avatar Video",
+      "best_for": [
+        "Realistic talking avatar videos",
+        "Real-time AI agents",
+        "Fast video generation",
+        "Marketing and education videos"
+      ],
+      "prompt_template": "Create a {{video_length}} video with {{avatar_style}} avatar speaking {{language}} about {{topic}} with {{emotion}} expression",
+      "pitfalls": [
+        "Limited avatar customization on lower tiers.",
+        "Lip-sync can look unnatural in some cases.",
+        "Per-minute pricing can add up quickly."
+      ]
+    },
+    "colossyan": {
+      "name": "Colossyan",
+      "category": "AI Avatar Video",
+      "best_for": [
+        "L&D and workplace training videos",
+        "Interactive video with quizzes",
+        "150+ AI avatars in 80+ languages",
+        "SCORM-compliant training modules"
+      ],
+      "prompt_template": "Generate training video on {{topic}} using {{avatar_type}} in {{language}} with {{quiz_count}} interactive quizzes for {{department}}",
+      "pitfalls": [
+        "Monthly video minute limits on plans.",
+        "Interactive features require Business plan.",
+        "Learning curve for branching scenarios."
+      ]
+    },
+    "deepbrain": {
+      "name": "DeepBrain AI",
+      "category": "AI Avatar Video",
+      "best_for": [
+        "High-quality realistic avatars",
+        "Professional video production",
+        "100+ avatars in 80+ languages",
+        "Enterprise video solutions"
+      ],
+      "prompt_template": "Produce {{video_type}} with {{avatar_name}} avatar presenting {{script}} in {{language}} for {{industry}} audience",
+      "pitfalls": [
+        "Higher learning curve than competitors.",
+        "Limited customization without Enterprise plan.",
+        "Rendering time increases with video complexity."
+      ]
+    },
+    "chatbase": {
+      "name": "Chatbase",
+      "category": "Custom AI Chatbot Builder",
+      "best_for": [
+        "Training chatbots on custom data",
+        "Website customer support automation",
+        "Document Q&A chatbots",
+        "Lead generation bots"
+      ],
+      "prompt_template": "Train chatbot on {{data_sources}} to answer {{query_types}} for {{website}} in {{tone}} with {{fallback_action}} when uncertain",
+      "pitfalls": [
+        "Free plan very limited (100 messages/month).",
+        "Per-message pricing model.",
+        "Requires quality training data for accuracy."
+      ]
+    },
+    "botpress": {
+      "name": "Botpress",
+      "category": "AI Chatbot Platform",
+      "best_for": [
+        "Enterprise-grade chatbot development",
+        "Multi-channel bot deployment",
+        "Custom AI workflows",
+        "Developer-friendly bot building"
+      ],
+      "prompt_template": "Build chatbot flow for {{use_case}} integrating {{systems}} with {{conversation_branches}} and escalation to {{support_channel}}",
+      "pitfalls": [
+        "Requires technical knowledge for advanced features.",
+        "LLM token usage billed separately.",
+        "Team plan pricing jumps significantly."
+      ]
+    },
+    "beautifulai": {
+      "name": "Beautiful.ai",
+      "category": "AI Presentation Design",
+      "best_for": [
+        "Smart automated slide layouts",
+        "Professional presentation templates",
+        "Real-time design adaptation",
+        "Consistent brand styling"
+      ],
+      "prompt_template": "Create {{slide_count}} slide presentation on {{topic}} using {{template_style}} with {{color_scheme}} for {{audience}}",
+      "pitfalls": [
+        "Limited to design automation, not content generation.",
+        "Template customization can be restrictive.",
+        "Collaboration features require Team plan."
+      ]
+    },
+    "soundraw": {
+      "name": "Soundraw",
+      "category": "AI Music Generation",
+      "best_for": [
+        "Royalty-free background music",
+        "Custom mood and genre selection",
+        "Per-section music editing",
+        "YouTube and podcast soundtracks"
+      ],
+      "prompt_template": "Generate {{duration}} {{genre}} music track with {{mood}} feeling at {{tempo}} BPM for {{use_case}}",
+      "pitfalls": [
+        "Free tier doesn't allow downloads.",
+        "Limited compared to AIVA for orchestral music.",
+        "Customization requires understanding of music structure."
+      ]
+    }
+  },
+  "blueprints": {
+    "brand_launch": {
+      "steps": [
+        {
+          "phase": "Market Research",
+          "tool_id": "perplexity",
+          "instruction": "Validate the idea and find competitors."
+        },
+        {
+          "phase": "Visual Identity",
+          "tool_id": "midjourney",
+          "instruction": "Generate the brand's visual vibe and packaging concepts."
+        },
+        {
+          "phase": "Strategy & Copy",
+          "tool_id": "claude_sonnet",
+          "instruction": "Define the brand voice and write the landing page copy."
+        },
+        {
+          "phase": "Website Build",
+          "tool_id": "windsurf",
+          "instruction": "Build the landing page using the generated copy and assets."
+        }
+      ]
+    },
+    "content_creation": {
+      "steps": [
+        {
+          "phase": "Script & Concept",
+          "tool_id": "claude_sonnet",
+          "instruction": "Write a 30-second viral video script."
+        },
+        {
+          "phase": "Visual Assets",
+          "tool_id": "midjourney",
+          "instruction": "Generate keyframes for the video."
+        },
+        {
+          "phase": "Video Generation",
+          "tool_id": "runway",
+          "instruction": "Animate the keyframes into video clips."
+        },
+        {
+          "phase": "Soundtrack",
+          "tool_id": "suno",
+          "instruction": "Generate a custom background track."
+        }
+      ]
+    }
+  }
+}

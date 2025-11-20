@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Architect // Fluid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            /* Prevent scrolling on main view */
+            background-color: #000;
+        }
+
+        /* --- Page Border --- */
+        .page-border {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 32px;
+            pointer-events: none;
+            z-index: 100;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Background Container --- */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transition: opacity 0.8s ease;
+            overflow: hidden;
+        }
+
+        .bg-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        /* --- Background Types --- */
+        .bg-image {
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Cinematic Pan/Zoom Effect */
+        .bg-pan-zoom {
+            animation: panZoom 30s infinite alternate ease-in-out;
+        }
+
+        @keyframes panZoom {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+
+            100% {
+                transform: scale(1.15) translate(-2%, -2%);
+            }
+        }
+
+        .bg-solid {
+            background-color: #000;
+        }
+
+
+
+        /* --- Digital Horizon (Animated Grid) --- */
+        .bg-grid-anim {
+            background-color: #050505;
+            background-image:
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            perspective: 500px;
+            transform-style: preserve-3d;
+        }
+
+        .bg-grid-anim::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(5, 5, 5, 1) 0%, rgba(5, 5, 5, 0) 20%, rgba(5, 5, 5, 0) 80%, rgba(5, 5, 5, 1) 100%);
+        }
+
+        .grid-plane {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: perspective(500px) rotateX(60deg);
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: perspective(500px) rotateX(60deg) translateY(0);
+            }
+
+            100% {
+                transform: perspective(500px) rotateX(60deg) translateY(60px);
+            }
+        }
+
+        /* --- Deep Void (Animated Stars) --- */
+        .bg-stars {
+            background-color: #020204;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: var(--opacity);
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+        }
+
+        /* --- Glassmorphism --- */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .glass-pill {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-pill:hover,
+        .glass-pill:focus-within {
+            background: rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* --- Typography --- */
+        .text-shadow {
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Scrollable Results Overlay --- */
+        .results-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 50;
+            overflow-y: auto;
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+
+<body class="text-white h-screen w-screen flex flex-col items-center justify-center relative">
+
+    <!-- Page Border -->
+    <div class="page-border"></div>
+
+    <!-- Background -->
+    <div id="bgContainer" class="bg-container bg-image"
+        style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');">
+    </div>
+
+    <!-- Top Nav Icons -->
+    <div class="absolute top-8 left-8 z-20">
+        <button onclick="randomizePrompt()"
+            class="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/20 transition group"
+            title="Generate Random Idea">
+            <img src="/static/images/sparkles.png" alt="Random Idea"
+                class="w-6 h-6 object-contain group-hover:scale-110 transition-transform filter invert">
+        </button>
+    </div>
+
+    <div class="absolute top-8 right-8 flex items-center gap-4 z-20">
+        <!-- Clock -->
+        <div id="clock"
+            class="glass-panel px-6 h-12 rounded-full flex items-center justify-center text-sm font-medium tracking-wide">
+            --:--
+        </div>
+
+        <!-- Background Switcher -->
+        <button onclick="cycleBackground()"
+            class="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/20 transition group relative">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                class="group-hover:rotate-180 transition-transform duration-500">
+                <path d="M23 4v6h-6"></path>
+                <path d="M1 20v-6h6"></path>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Center Card (Main Interface) -->
+    <div
+        class="glass-panel p-12 rounded-[40px] text-center max-w-md w-full mx-4 fade-in relative z-10 flex flex-col items-center gap-6">
+
+        <!-- Logo/Icon -->
+        <div class="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center mb-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+        </div>
+
+        <h1 class="text-3xl font-medium tracking-tight text-shadow">AI Architect™</h1>
+
+        <div class="flex gap-2 text-sm font-medium text-white/80">
+            <span class="px-3 py-1 rounded-full border border-white/20 bg-white/5">Brand</span>
+            <span class="px-3 py-1 rounded-full border border-white/20 bg-white/5">Content</span>
+            <span class="px-3 py-1 rounded-full border border-white/20 bg-white/5">Launch</span>
+        </div>
+
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-white/30 to-transparent my-2"></div>
+
+        <p class="text-white/70 text-sm leading-relaxed mb-8">
+            Generate a complete execution blueprint.<br>Powered by the world's best models.
+        </p>
+
+        <!-- Input Area (Moved Inside) -->
+        <div class="w-full relative group">
+            <div
+                class="glass-pill rounded-full p-2 flex items-center pl-6 pr-2 transition-all duration-300 focus-within:bg-white/10 focus-within:scale-105">
+                <input type="text" id="ideaInput" placeholder="Describe your idea..."
+                    class="bg-transparent w-full text-white placeholder-white/50 focus:outline-none text-sm font-medium"
+                    autocomplete="off" onkeydown="if(event.key === 'Enter') generateBlueprint()">
+                <button onclick="generateBlueprint()"
+                    class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition shrink-0 ml-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <line x1="12" y1="19" x2="12" y2="5"></line>
+                        <polyline points="5 12 12 5 19 12"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Social Icons (Decoration) -->
+        <div class="flex justify-center gap-4 mt-8 opacity-40 hover:opacity-100 transition-opacity">
+            <div class="w-8 h-8 rounded-lg glass-panel flex items-center justify-center cursor-help" title="Command">
+                <span class="text-xs">⌘</span>
+            </div>
+            <div class="w-8 h-8 rounded-lg glass-panel flex items-center justify-center cursor-help" title="Option">
+                <span class="text-xs">⌥</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Results Overlay (Hidden by default) -->
+    <div id="resultsOverlay" class="results-overlay hidden flex flex-col items-center pt-20 pb-20 px-4">
+
+        <button onclick="closeResults()"
+            class="fixed top-8 right-8 w-12 h-12 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition z-50">✕</button>
+
+        <div class="max-w-3xl w-full">
+            <div class="text-center mb-12 slide-up">
+                <h2 id="resultTitle" class="text-4xl font-bold mb-4"></h2>
+                <p id="resultGoal" class="text-white/70"></p>
+                <div class="flex justify-center gap-4 mt-8">
+                    <button onclick="exportFile('pdf')"
+                        class="px-6 py-2 rounded-full bg-white text-black font-bold text-sm hover:scale-105 transition">Download
+                        PDF</button>
+                    <button onclick="copyToNotion()"
+                        class="px-6 py-2 rounded-full glass-panel font-bold text-sm hover:bg-white/20 transition">Copy
+                        to Notion</button>
+                </div>
+            </div>
+
+            <div id="phasesContainer" class="space-y-6 w-full">
+                <!-- Cards injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center flex-col transition-all duration-1000"
+        style="background-color: rgba(0, 0, 0, 0);">
+
+        <!-- Blueprint Grid Overlay -->
+        <canvas id="blueprintGrid" class="absolute inset-0 opacity-0 transition-opacity duration-1000"></canvas>
+
+        <!-- 3D Wireframe Container -->
+        <div class="relative mb-12">
+            <!-- Wireframe Canvas -->
+            <canvas id="wireframeCanvas" width="300" height="300" class="absolute -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 opacity-0 transition-opacity duration-500"></canvas>
+
+            <!-- Progress Ring (inside wireframe) -->
+            <div class="relative z-10 scale-0 transition-transform duration-700 ease-out" id="progressRingContainer">
+                <svg class="transform -rotate-90 w-32 h-32">
+                    <circle cx="64" cy="64" r="56" stroke="rgba(255,255,255,0.1)" stroke-width="3" fill="none"></circle>
+                    <circle id="progressCircle" cx="64" cy="64" r="56" stroke="white" stroke-width="3" fill="none"
+                        stroke-dasharray="351.858" stroke-dashoffset="351.858" stroke-linecap="round"
+                        class="transition-all duration-100" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span id="progressPercent" class="text-2xl font-bold tracking-tight" style="text-shadow: 0 0 20px rgba(255,255,255,0.5);">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Text Animation -->
+        <div class="text-center mb-8 overflow-hidden" style="height: 60px;">
+            <div id="loadingTextContainer" class="transition-all duration-500">
+                <p id="loadingText" class="tracking-widest text-sm font-bold mb-2 opacity-0 transition-opacity duration-300">ARCHITECTING</p>
+                <p id="loadingSubtext" class="text-xs text-white/60 font-medium opacity-0 transition-opacity duration-300">Initializing...</p>
+            </div>
+        </div>
+
+        <!-- Animated Dots -->
+        <div class="flex gap-2 opacity-0 transition-opacity duration-500" id="loadingDots">
+            <div class="w-2 h-2 bg-white/60 rounded-full animate-pulse" style="animation-delay: 0s;"></div>
+            <div class="w-2 h-2 bg-white/60 rounded-full animate-pulse" style="animation-delay: 0.2s;"></div>
+            <div class="w-2 h-2 bg-white/60 rounded-full animate-pulse" style="animation-delay: 0.4s;"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- Magic Prompts ---
+        const prompts = [
+            "A luxury coffee brand for coders called 'Dark Mode Roast'",
+            "A viral TikTok script for a sustainable sneaker launch",
+            "A cyberpunk streetwear brand called 'Neon Soul'",
+            "A meditation app for angry people",
+            "A subscription service for rare hot sauces",
+            "A minimalist skincare line for travelers",
+            "A YouTube video essay about the history of memes",
+            "A boutique hotel on Mars",
+            "A retro arcade bar franchise package",
+            "A plant-based burger brand for carnivores",
+            "A high-end mechanical keyboard shop",
+            "A VR fitness game for seniors",
+            "A productivity tool for procrastinators",
+            "A glamping resort in the Sahara Desert",
+            "A craft non-alcoholic beer brand",
+            "A digital nomad visa consultancy agency",
+            "A 3D printed furniture line",
+            "A podcast about unsolved internet mysteries",
+            "A luxury pet hotel franchise",
+            "A zero-waste grocery delivery service",
+            "A mental health journal app for Gen Z",
+            "A drone racing league branding",
+            "A vertical farming startup pitch",
+            "A smart home device for cat owners",
+            "A holographic museum exhibit",
+            "A neo-noir detective game concept",
+            "A sustainable surfboard brand",
+            "A coding bootcamp for kids",
+            "A luxury watch brand made from recycled rockets",
+            "A personalized vitamin subscription",
+            "A viral Instagram campaign for a donut shop",
+            "A sci-fi novel launch strategy",
+            "A mobile app for finding secret speakeasies",
+            "A carbon-neutral airline brand",
+            "A smart mirror for fashion advice",
+            "A robotic barista cafe chain",
+            "A vintage clothing marketplace app",
+            "A space tourism agency website",
+            "A modular tiny home company",
+            "A crypto wallet for artists",
+            "A biodegradable phone case brand",
+            "A virtual reality concert venue",
+            "A gourmet instant noodle brand",
+            "A private island rental platform",
+            "A cyberpunk comic book series",
+            "A smart garden system for apartments",
+            "A luxury electric bicycle brand",
+            "A decentralized social network pitch",
+            "A holographic personal assistant",
+            "A underwater hotel concept"
+        ];
+
+        function randomizePrompt() {
+            const randomPrompt = prompts[Math.floor(Math.random() * prompts.length)];
+            const input = document.getElementById('ideaInput');
+            input.value = randomPrompt;
+
+            // Optional: Add a little flash effect to the input
+            input.parentElement.classList.add('bg-white/20');
+            setTimeout(() => input.parentElement.classList.remove('bg-white/20'), 200);
+        }
+
+        function generateStars() {
+            let starsHtml = '';
+            for (let i = 0; i < 100; i++) {
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const size = Math.random() * 3 + 1;
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 5;
+                const opacity = Math.random() * 0.7 + 0.3;
+                starsHtml += `<div class="star" style="top:${top}%; left:${left}%; width:${size}px; height:${size}px; --duration:${duration}s; --delay:${delay}s; --opacity:${opacity};"></div>`;
+            }
+            return starsHtml;
+        }
+
+        // --- Matrix Rain Effect ---
+        let matrixInterval;
+        function startMatrixEffect(container) {
+            const canvas = document.createElement('canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.style.position = 'absolute';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.opacity = '0.8';
+            container.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%';
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#0F0';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            matrixInterval = setInterval(draw, 33);
+        }
+
+        // --- Backgrounds ---
+        const backgrounds = [
+            // 1. Noir Flow (Ink)
+            { type: 'image', value: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2670&auto=format&fit=crop', class: 'bg-pan-zoom' },
+
+            // 2. Matrix Rain (Canvas Animation)
+            { type: 'canvas', func: startMatrixEffect },
+
+            // 3. Digital Horizon (Grid)
+            { type: 'html', class: 'bg-grid-anim', html: '<div class="grid-plane"></div>' },
+
+            // 4. Crimson Tide (Red Ink)
+            { type: 'image', value: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=2670&auto=format&fit=crop', class: 'bg-pan-zoom' },
+
+            // 5. Ethereal Mist (Fog)
+            { type: 'image', value: 'https://images.unsplash.com/photo-1485230405346-71acb9518d9c?q=80&w=2694&auto=format&fit=crop', class: 'bg-pan-zoom' },
+
+            // 6. Cyber Circuit (Tech)
+            { type: 'image', value: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2574&auto=format&fit=crop', class: 'bg-pan-zoom' },
+
+            // 7. Deep Void (Stars)
+            { type: 'html', class: 'bg-stars', html: generateStars() },
+
+            // 8. Liquid Chrome (Metal)
+            { type: 'image', value: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2670&auto=format&fit=crop', class: 'bg-pan-zoom' },
+
+            // 9. Video Background 1
+            { type: 'video', value: '/static/video/10886-226635372.mp4' },
+
+            // 10. Video Background 2
+            { type: 'video', value: '/static/video/28236-368501609_medium.mp4' },
+
+            // 11. Video Background 3
+            { type: 'video', value: '/static/video/168811-839864556_small.mp4' },
+
+            // 12. Video Background 4
+            { type: 'video', value: '/static/video/185365-875417518_small.mp4' },
+
+            // 13. Video Background 5
+            { type: 'video', value: '/static/video/219191.mov' },
+        ];
+
+        let currentBg = 0;
+        let lastBg = -1; // Track last background to avoid immediate repeats
+
+        function cycleBackground() {
+            // Clear any running intervals (like Matrix)
+            if (matrixInterval) clearInterval(matrixInterval);
+
+            // Pick a random background that's different from the last one
+            let newBg;
+            do {
+                newBg = Math.floor(Math.random() * backgrounds.length);
+            } while (newBg === lastBg && backgrounds.length > 1);
+
+            currentBg = newBg;
+            lastBg = newBg;
+            const bg = backgrounds[currentBg];
+            const container = document.getElementById('bgContainer');
+
+            // Reset
+            container.className = 'bg-container';
+            container.style.backgroundImage = '';
+            container.style.backgroundColor = '';
+            container.innerHTML = ''; // Clear video/html/canvas
+
+            if (bg.type === 'image') {
+                container.classList.add('bg-image');
+                if (bg.class) container.classList.add(bg.class);
+                container.style.backgroundImage = `url('${bg.value}')`;
+            } else if (bg.type === 'video') {
+                container.classList.add('bg-video');
+                const video = document.createElement('video');
+                video.src = bg.value;
+                video.autoplay = true;
+                video.loop = true;
+                video.muted = true;
+                video.playsInline = true;
+                container.appendChild(video);
+            } else if (bg.type === 'class') {
+                container.classList.add(bg.value);
+            } else if (bg.type === 'color') {
+                container.classList.add('bg-solid');
+                container.style.backgroundColor = bg.value;
+            } else if (bg.type === 'html') {
+                container.classList.add(bg.class);
+                container.innerHTML = bg.html;
+            } else if (bg.type === 'canvas') {
+                container.classList.add('bg-solid'); // Dark background for canvas
+                bg.func(container);
+            }
+        }
+
+        // --- Clock ---
+        function updateClock() {
+            const now = new Date();
+            const options = { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' };
+            document.getElementById('clock').innerText = now.toLocaleString('en-US', options).replace(',', ' •');
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function focusInput() {
+            document.getElementById('ideaInput').focus();
+        }
+
+        async function generateBlueprint() {
+            const idea = document.getElementById('ideaInput').value;
+            if (!idea) return;
+
+            // Generate unique session ID
+            const sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+            // Show loading overlay and get UI elements
+            const loadingEl = document.getElementById('loading');
+            const gridCanvas = document.getElementById('blueprintGrid');
+            const wireframeCanvas = document.getElementById('wireframeCanvas');
+            const progressRing = document.getElementById('progressRingContainer');
+            const loadingText = document.getElementById('loadingText');
+            const loadingSubtext = document.getElementById('loadingSubtext');
+            const loadingDots = document.getElementById('loadingDots');
+            const progressCircle = document.getElementById('progressCircle');
+            const progressPercent = document.getElementById('progressPercent');
+            const circumference = 2 * Math.PI * 56;
+
+            loadingEl.classList.remove('hidden');
+
+            // Initial UI animations (fade in elements)
+            setTimeout(() => {
+                loadingEl.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
+            }, 100);
+
+            setTimeout(() => {
+                drawBlueprintGrid();
+                gridCanvas.style.opacity = '1';
+            }, 500);
+
+            setTimeout(() => {
+                wireframeCanvas.style.opacity = '1';
+                draw3DWireframe();
+            }, 1000);
+
+            setTimeout(() => {
+                progressRing.style.transform = 'scale(1)';
+                loadingText.style.opacity = '1';
+                loadingSubtext.style.opacity = '1';
+                loadingDots.style.opacity = '1';
+                loadingText.textContent = 'ARCHITECTING';
+                loadingSubtext.textContent = 'Connecting to AI...';
+            }, 2000);
+
+            // Connect to progress stream
+            const eventSource = new EventSource(`/progress/${sessionId}`);
+
+            // Map stages to display messages
+            const stageMessages = {
+                'profiling': 'Analyzing project requirements',
+                'planning': 'Designing roadmap phases',
+                'routing': 'Matching AI tools to tasks',
+                'complete': 'Finalizing blueprint'
+            };
+
+            eventSource.onmessage = function(event) {
+                const progress = JSON.parse(event.data);
+
+                if (progress.stage !== 'connected') {
+                    // Update progress circle
+                    const percent = progress.percent;
+                    const offset = circumference - (percent / 100) * circumference;
+                    progressCircle.style.strokeDashoffset = offset;
+                    progressPercent.textContent = Math.floor(percent) + '%';
+
+                    // Update loading message with smooth transition
+                    const displayMessage = stageMessages[progress.stage] || progress.message;
+                    if (loadingSubtext.textContent !== displayMessage) {
+                        loadingSubtext.style.opacity = '0';
+                        setTimeout(() => {
+                            loadingSubtext.textContent = displayMessage;
+                            loadingSubtext.style.opacity = '1';
+                        }, 200);
+                    }
+
+                    // Update background opacity
+                    const bgOpacity = 0.3 + (percent / 100) * 0.6;
+                    loadingEl.style.backgroundColor = `rgba(0, 0, 0, ${bgOpacity})`;
+                }
+
+                // Close connection when complete
+                if (progress.stage === 'complete' || progress.stage === 'timeout') {
+                    eventSource.close();
+                }
+            };
+
+            const formData = new FormData();
+            formData.append('idea', idea);
+            formData.append('session_id', sessionId);
+
+            // Fetch data in background
+            const response = await fetch('/generate', { method: 'POST', body: formData });
+            const data = await response.json();
+
+            // Close SSE connection
+            eventSource.close();
+
+            renderBlueprint(data);
+        }
+
+        // 3D Wireframe Animation
+        function draw3DWireframe() {
+            const canvas = document.getElementById('wireframeCanvas');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const size = 60;
+
+            let rotation = 0;
+            window.wireframeAnimation = setInterval(() => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                rotation += 0.01;
+
+                // Define cube vertices
+                const vertices = [
+                    [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+                    [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]
+                ];
+
+                // Rotate and project vertices
+                const projected = vertices.map(v => {
+                    // Rotate around Y axis
+                    const y1 = v[1] * Math.cos(rotation) - v[2] * Math.sin(rotation);
+                    const z1 = v[1] * Math.sin(rotation) + v[2] * Math.cos(rotation);
+
+                    // Rotate around X axis
+                    const y2 = y1 * Math.cos(rotation * 0.7) - z1 * Math.sin(rotation * 0.7);
+                    const z2 = y1 * Math.sin(rotation * 0.7) + z1 * Math.cos(rotation * 0.7);
+
+                    const x2 = v[0] * Math.cos(rotation * 0.5) - z2 * Math.sin(rotation * 0.5);
+                    const z3 = v[0] * Math.sin(rotation * 0.5) + z2 * Math.cos(rotation * 0.5);
+
+                    // Project to 2D
+                    const scale = 200 / (200 + z3);
+                    return [centerX + x2 * size * scale, centerY + y2 * size * scale];
+                });
+
+                // Draw edges
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.lineWidth = 1.5;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = 'rgba(0, 255, 255, 0.5)';
+
+                const edges = [
+                    [0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]
+                ];
+
+                edges.forEach(([i, j]) => {
+                    ctx.beginPath();
+                    ctx.moveTo(projected[i][0], projected[i][1]);
+                    ctx.lineTo(projected[j][0], projected[j][1]);
+                    ctx.stroke();
+                });
+            }, 30);
+        }
+
+        // Blueprint Grid Animation
+        function drawBlueprintGrid() {
+            const canvas = document.getElementById('blueprintGrid');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const ctx = canvas.getContext('2d');
+            const gridSize = 40;
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 1;
+
+            // Vertical lines
+            for (let x = 0; x < canvas.width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+
+            // Horizontal lines
+            for (let y = 0; y < canvas.height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+        }
+
+        // Staged Loading Animation
+        function startStagedLoadingAnimation() {
+            const loadingEl = document.getElementById('loading');
+            const gridCanvas = document.getElementById('blueprintGrid');
+            const wireframeCanvas = document.getElementById('wireframeCanvas');
+            const progressRing = document.getElementById('progressRingContainer');
+            const loadingText = document.getElementById('loadingText');
+            const loadingSubtext = document.getElementById('loadingSubtext');
+            const loadingDots = document.getElementById('loadingDots');
+            const progressCircle = document.getElementById('progressCircle');
+            const progressPercent = document.getElementById('progressPercent');
+
+            const stages = [
+                { percent: 15, text: "ANALYZING CONCEPT", subtext: "Breaking down your idea..." },
+                { percent: 30, text: "RESEARCHING TOOLS", subtext: "Finding the best AI models..." },
+                { percent: 50, text: "MATCHING WORKFLOWS", subtext: "Selecting optimal blueprint..." },
+                { percent: 70, text: "GENERATING PROMPTS", subtext: "Crafting expert-level prompts..." },
+                { percent: 85, text: "MAPPING PITFALLS", subtext: "Identifying common mistakes..." },
+                { percent: 100, text: "FINALIZING", subtext: "Polishing your blueprint..." }
+            ];
+
+            // Stage 1: Fade in background (0-1s)
+            setTimeout(() => {
+                loadingEl.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
+            }, 100);
+
+            setTimeout(() => {
+                drawBlueprintGrid();
+                gridCanvas.style.opacity = '1';
+            }, 500);
+
+            // Stage 2: Wireframe appears (1-2s)
+            setTimeout(() => {
+                wireframeCanvas.style.opacity = '1';
+                draw3DWireframe();
+            }, 1000);
+
+            // Stage 3: Progress ring scales in (2-3s)
+            setTimeout(() => {
+                progressRing.style.transform = 'scale(1)';
+                loadingText.style.opacity = '1';
+                loadingSubtext.style.opacity = '1';
+                loadingDots.style.opacity = '1';
+            }, 2000);
+
+            // Stage 4: Progress and text updates (3-10s)
+            const circumference = 2 * Math.PI * 56;
+            let currentStage = 0;
+            let currentPercent = 0;
+
+            setTimeout(() => {
+                const interval = setInterval(() => {
+                    if (currentStage < stages.length) {
+                        const stage = stages[currentStage];
+                        const targetPercent = stage.percent;
+
+                        // Update text with slide effect
+                        loadingText.style.opacity = '0';
+                        loadingSubtext.style.opacity = '0';
+
+                        setTimeout(() => {
+                            loadingText.textContent = stage.text;
+                            loadingSubtext.textContent = stage.subtext;
+                            loadingText.style.opacity = '1';
+                            loadingSubtext.style.opacity = '1';
+                        }, 200);
+
+                        // Smoothly increment progress
+                        const increment = (targetPercent - currentPercent) / 20;
+                        const subInterval = setInterval(() => {
+                            if (currentPercent < targetPercent) {
+                                currentPercent += increment;
+                                if (currentPercent > targetPercent) currentPercent = targetPercent;
+
+                                const offset = circumference - (currentPercent / 100) * circumference;
+                                progressCircle.style.strokeDashoffset = offset;
+                                progressPercent.textContent = Math.floor(currentPercent) + '%';
+                            } else {
+                                clearInterval(subInterval);
+                            }
+                        }, 50);
+
+                        // Darken background progressively
+                        const bgOpacity = 0.3 + (currentPercent / 100) * 0.6;
+                        loadingEl.style.backgroundColor = `rgba(0, 0, 0, ${bgOpacity})`;
+
+                        currentStage++;
+                    }
+                }, 1400); // ~8 seconds / 6 stages
+
+                window.loadingInterval = interval;
+            }, 3000);
+        }
+
+        function renderBlueprint(data) {
+            // Check for error
+            if (data.error) {
+                showToast(data.message || 'Generation failed', true);
+                document.getElementById('loading').classList.add('hidden');
+                return;
+            }
+
+            // Clear all loading animations
+            if (window.loadingInterval) {
+                clearInterval(window.loadingInterval);
+            }
+            if (window.wireframeAnimation) {
+                clearInterval(window.wireframeAnimation);
+            }
+
+            // Reset loading state
+            const loadingEl = document.getElementById('loading');
+            const gridCanvas = document.getElementById('blueprintGrid');
+            const wireframeCanvas = document.getElementById('wireframeCanvas');
+            const progressRing = document.getElementById('progressRingContainer');
+            const loadingText = document.getElementById('loadingText');
+            const loadingSubtext = document.getElementById('loadingSubtext');
+            const loadingDots = document.getElementById('loadingDots');
+
+            document.getElementById('progressCircle').style.strokeDashoffset = '351.858';
+            document.getElementById('progressPercent').textContent = '0%';
+            loadingText.textContent = 'ARCHITECTING';
+            loadingSubtext.textContent = 'Initializing...';
+
+            loadingEl.style.backgroundColor = 'rgba(0, 0, 0, 0)';
+            gridCanvas.style.opacity = '0';
+            wireframeCanvas.style.opacity = '0';
+            progressRing.style.transform = 'scale(0)';
+            loadingText.style.opacity = '0';
+            loadingSubtext.style.opacity = '0';
+            loadingDots.style.opacity = '0';
+
+            loadingEl.classList.add('hidden');
+            document.getElementById('resultsOverlay').classList.remove('hidden');
+
+            // Handle new data structure
+            const profile = data.project_profile;
+            document.getElementById('resultTitle').innerText = profile.idea_summary;
+            document.getElementById('resultGoal').innerText = profile.primary_goal;
+
+            const container = document.getElementById('phasesContainer');
+            container.innerHTML = '';
+
+            // Group phases by phase_type
+            const categories = {
+                research: { name: 'Research', icon: 'search', phases: [] },
+                creative: { name: 'Creative', icon: 'palette', phases: [] },
+                build: { name: 'Build', icon: 'build', phases: [] },
+                launch: { name: 'Launch', icon: 'rocket_launch', phases: [] },
+                ops: { name: 'Operations', icon: 'settings', phases: [] }
+            };
+
+            data.phases.forEach(phase => {
+                if (categories[phase.phase_type]) {
+                    categories[phase.phase_type].phases.push(phase);
+                }
+            });
+
+            // Render accordions for each category
+            Object.keys(categories).forEach((catKey, catIndex) => {
+                const cat = categories[catKey];
+                if (cat.phases.length === 0) return;
+
+                const delay = catIndex * 0.1;
+                const accordionId = `accordion-${catKey}`;
+
+                const categoryHtml = `
+                    <div class="glass-panel rounded-3xl overflow-hidden slide-up" style="animation-delay: ${delay}s">
+                        <div class="p-6 cursor-pointer hover:bg-white/5 transition flex items-center justify-between"
+                             onclick="toggleAccordion('${accordionId}')">
+                            <div class="flex items-center gap-4">
+                                <span class="material-icons text-3xl">${cat.icon}</span>
+                                <h2 class="text-2xl font-bold">${cat.name}</h2>
+                                <span class="text-sm opacity-60">(${cat.phases.length} phases)</span>
+                            </div>
+                            <span class="material-icons text-3xl transition-transform duration-300" id="${accordionId}-chevron">expand_more</span>
+                        </div>
+
+                        <div id="${accordionId}" class="accordion-content" style="max-height: 0; overflow-y: auto; overflow-x: hidden; transition: max-height 0.5s ease;">
+                            <div class="p-6 pt-0 space-y-6">
+                                ${cat.phases.map(phase => `
+                                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <div class="flex items-center gap-3">
+                                                <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold">${phase.id}</span>
+                                                <h3 class="text-lg font-bold">${phase.name}</h3>
+                                            </div>
+                                        </div>
+                                        <p class="text-white/60 text-sm mb-4">${phase.goal}</p>
+
+                                        ${phase.tasks.map((task, taskIndex) => {
+                                            const taskId = `task-${phase.id}-${taskIndex}`;
+                                            const isFirstTask = taskIndex === 0;
+                                            return `
+                                            <div class="mt-4 pl-4 border-l-2 border-white/20">
+                                                <div class="flex items-start gap-2 mb-2 cursor-pointer hover:opacity-80 transition" onclick="toggleTask('${taskId}')">
+                                                    <span class="material-icons text-sm mt-0.5 text-white/70" id="${taskId}-icon">${isFirstTask ? 'expand_more' : 'chevron_right'}</span>
+                                                    <div class="flex-1">
+                                                        <h4 class="font-semibold text-white/90">${task.description}</h4>
+                                                        <p class="text-xs text-white/60 mt-1">Outcome: ${task.outcome}</p>
+                                                    </div>
+                                                </div>
+
+                                                <div id="${taskId}" class="task-tools pl-6 overflow-hidden transition-all duration-300" style="max-height: ${isFirstTask ? '2000px' : '0'}; opacity: ${isFirstTask ? '1' : '0'}">
+                                                    ${task.tools.map(tool => `
+                                                        <div class="mb-4 mt-3">
+                                                            <div class="flex items-center gap-2 mb-2">
+                                                                <span class="text-xs font-mono opacity-80 border border-white/20 px-2 py-1 rounded">${tool.tool_slug}</span>
+                                                                <span class="text-xs opacity-60">confidence: ${(tool.confidence * 100).toFixed(0)}%</span>
+                                                            </div>
+                                                            <p class="text-xs text-white/70 mb-2">${tool.fit_reason}</p>
+                                                            <div class="bg-black/30 rounded-xl p-3 border border-white/5 font-mono text-xs text-white/70 hover:bg-black/50 transition cursor-pointer max-h-40 overflow-y-auto"
+                                                                 onclick="navigator.clipboard.writeText(this.innerText); showToast('✓ Prompt copied!')">
+                                                                ${tool.best_prompt}
+                                                            </div>
+                                                        </div>
+                                                    `).join('')}
+                                                </div>
+                                            </div>
+                                        `}).join('')}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += categoryHtml;
+            });
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const chevron = document.getElementById(id + '-chevron');
+
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0';
+                chevron.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                chevron.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function toggleTask(taskId) {
+            const taskTools = document.getElementById(taskId);
+            const icon = document.getElementById(taskId + '-icon');
+
+            const isExpanded = taskTools.style.maxHeight !== '0px' && taskTools.style.maxHeight !== '';
+
+            if (isExpanded) {
+                // Collapse
+                taskTools.style.maxHeight = '0';
+                taskTools.style.opacity = '0';
+                icon.textContent = 'chevron_right';
+            } else {
+                // Expand
+                taskTools.style.maxHeight = '2000px';
+                taskTools.style.opacity = '1';
+                icon.textContent = 'expand_more';
+            }
+        }
+
+        async function exploreDeeper(category) {
+            showToast('🤖 Generating deeper insights...');
+
+            const idea = document.getElementById('ideaInput').value;
+            const accordionContent = document.getElementById(`accordion-${category}`);
+
+            try {
+                const response = await fetch('/explore', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ category, idea })
+                });
+
+                const data = await response.json();
+
+                // Create expansion section
+                const expansionHtml = `
+                    <div class="mt-6 p-6 bg-gradient-to-br from-purple-500/10 to-blue-500/10 rounded-2xl border border-purple-500/30">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="material-icons text-purple-400">auto_awesome</span>
+                            <h3 class="text-xl font-bold text-purple-300">${data.title}</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-sm font-bold text-white/80 mb-2 flex items-center gap-2">
+                                    <span class="material-icons text-sm">lightbulb</span>
+                                    Strategic Insights
+                                </h4>
+                                <ul class="space-y-2">
+                                    ${data.insights.map(insight => `
+                                        <li class="text-white/70 text-sm pl-6 relative">
+                                            <span class="absolute left-0 top-1">•</span>
+                                            ${insight}
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="text-sm font-bold text-white/80 mb-2 flex items-center gap-2">
+                                    <span class="material-icons text-sm">construction</span>
+                                    Additional Tools
+                                </h4>
+                                <div class="flex flex-wrap gap-2">
+                                    ${data.additional_tools.map(tool => `
+                                        <span class="text-xs px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-500/30">${tool}</span>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="text-sm font-bold text-white/80 mb-2 flex items-center gap-2">
+                                    <span class="material-icons text-sm">menu_book</span>
+                                    Recommended Resources
+                                </h4>
+                                <div class="flex flex-wrap gap-2">
+                                    ${data.resources.map(resource => `
+                                        <span class="text-xs px-3 py-1 rounded-full bg-green-500/20 text-green-200 border border-green-500/30">${resource}</span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Insert expansion before the explore button
+                const exploreButton = accordionContent.querySelector('button[onclick*="exploreDeeper"]');
+                if (exploreButton) {
+                    exploreButton.style.display = 'none'; // Hide button after use
+                    exploreButton.insertAdjacentHTML('beforebegin', expansionHtml);
+
+                    // Recalculate and expand accordion to show new content
+                    // Use setTimeout to ensure DOM has updated
+                    setTimeout(() => {
+                        accordionContent.style.maxHeight = accordionContent.scrollHeight + 'px';
+                    }, 50);
+                }
+
+                showToast('✨ Deeper insights revealed!');
+            } catch (error) {
+                console.error('Error exploring deeper:', error);
+                showToast('❌ Failed to generate insights', true);
+            }
+        }
+
+        function closeResults() {
+            document.getElementById('resultsOverlay').classList.add('hidden');
+        }
+
+        function exportFile(type) {
+            const idea = document.getElementById('ideaInput').value;
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `/export/${type}`;
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'idea';
+            input.value = idea;
+            form.appendChild(input);
+            document.body.appendChild(form);
+            form.submit();
+            document.body.removeChild(form);
+        }
+
+        function copyToNotion() {
+            // Get current blueprint data from the rendered page
+            const title = document.getElementById('resultTitle').innerText;
+            const goal = document.getElementById('resultGoal').innerText;
+
+            // Build Notion-formatted markdown
+            let markdown = `# ${title}\n\n`;
+            markdown += `> ${goal}\n\n`;
+            markdown += `---\n\n`;
+
+            // Get all phases from the rendered cards
+            const phasesContainer = document.getElementById('phasesContainer');
+            const phaseCards = phasesContainer.querySelectorAll('.glass-panel');
+
+            phaseCards.forEach((card) => {
+                // Extract data from the rendered HTML
+                const phaseNumber = card.querySelector('.rounded-full.bg-white\\/10')?.innerText || '';
+                const phaseName = card.querySelector('.text-xl.font-bold')?.innerText || '';
+                const tool = card.querySelector('.font-mono.opacity-60')?.innerText || '';
+                const instruction = card.querySelector('.text-white\\/80')?.innerText || '';
+                const prompt = card.querySelector('.bg-black\\/30')?.innerText || '';
+
+                // Get pitfalls
+                const pitfallElements = card.querySelectorAll('.bg-red-500\\/20');
+                const pitfalls = Array.from(pitfallElements).map(el => el.innerText.replace('⚠ ', ''));
+
+                // Format phase
+                markdown += `## Phase ${phaseNumber}: ${phaseName}\n\n`;
+                markdown += `**Tool:** ${tool}\n\n`;
+                markdown += `${instruction}\n\n`;
+                markdown += `### The Prompt\n\n`;
+                markdown += `\`\`\`\n${prompt}\n\`\`\`\n\n`;
+
+                if (pitfalls.length > 0) {
+                    markdown += `### ⚠️ Pitfalls\n\n`;
+                    pitfalls.forEach(pitfall => {
+                        markdown += `- ${pitfall}\n`;
+                    });
+                    markdown += '\n';
+                }
+
+                markdown += `---\n\n`;
+            });
+
+            // Copy to clipboard
+            navigator.clipboard.writeText(markdown).then(() => {
+                showToast('✓ Copied to clipboard! Paste into Notion');
+            }).catch(err => {
+                showToast('Failed to copy. Please try again.', true);
+                console.error('Copy failed:', err);
+            });
+        }
+
+        function showToast(message, isError = false) {
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-8 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-full font-medium text-sm z-[100] transition-all duration-300 ${
+                isError ? 'bg-red-500 text-white' : 'bg-white text-black'
+            }`;
+            toast.style.opacity = '0';
+            toast.style.transform = 'translate(-50%, 20px)';
+            toast.innerText = message;
+
+            document.body.appendChild(toast);
+
+            // Animate in
+            setTimeout(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translate(-50%, 0)';
+            }, 10);
+
+            // Animate out and remove
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, 20px)';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
